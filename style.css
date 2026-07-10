@@ -1,0 +1,73 @@
+h1 {
+    font-size: 2em;
+    color: white;
+    text-align: center;
+    margin-top: 20px;
+    color: pink
+}
+button {
+    transition: all 0.3s ease;
+    background-color: pink;
+    
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 4px; 
+    border: 1px solid darkblue;
+    
+    
+    
+
+}
+body {
+    background-color: lightskyblue;
+    font-family: Arial, sans-serif;
+    color: whitesmoke;
+
+}
+ul {
+    list-style-type: circle;
+    padding: 25px;
+    margin: 0;
+    width: 300px;
+}
+input {
+    width: 250px;
+    padding: 10px;
+    margin: 10px 5px;
+    border: 2px solid pink;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    background-color: white;
+    color: #333;
+    transition: all 0.3s ease;
+}
+input:focus {
+    border-color: hotpink;
+    box-shadow: 0 0 8px rgba(255, 105, 180, 0.5);
+}
+input::placeholder {
+    color: #999;
+}
+.input-container {
+    display: flex;
+   
+    gap: 10px;
+    margin: 20px 0;
+}
+button:hover {
+    background-color: hotpink;
+    transform: scale(1.05);
+}
+li {
+    background: rgba(255,255,255,.2);
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 8px;
+}
