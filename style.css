@@ -1,73 +1,152 @@
 h1 {
-    font-size: 2em;
-    color: white;
+    font-size: 48px;
     text-align: center;
-    margin-top: 20px;
-    color: pink
+    margin: 0;
+    color: #111827;
+    font-weight: 700;
+    line-height: 1.1;
 }
+
+h2 {
+    font-size: 16px;
+
+    margin: 12px 0 36px;
+    color: #6b7280;
+    font-weight: 400;
+
+}
+
 button {
     transition: all 0.3s ease;
-    background-color: pink;
-    
+    background:#6475FF;
     color: white;
     padding: 10px 20px;
     text-align: center;
     text-decoration: none;
     display: inline-block;
     font-size: 16px;
-    margin: 4px 2px;
-    cursor: pointer;
-    border-radius: 4px; 
-    border: 1px solid darkblue;
-    
-    
-    
-
-}
-body {
-    background-color: lightskyblue;
-    font-family: Arial, sans-serif;
-    color: whitesmoke;
-
-}
-ul {
-    list-style-type: circle;
-    padding: 25px;
     margin: 0;
-    width: 300px;
+    cursor: pointer;
+    border-radius: 16px;
+    border: 1px solid lightblue;
+    height: 56px;
+    font-weight:500;
 }
+
+body {
+    background: #F7F8FC;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    min-height: 100vh;
+
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+}
+
+.container {
+    
+width: 100%;
+    max-width: 450px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    color: lightpink;
+    
+}
+
 input {
-    width: 250px;
+    flex: 1;
     padding: 10px;
     margin: 10px 5px;
-    border: 2px solid pink;
-    border-radius: 6px;
+    border: none;
+    border-radius: 16px;
     font-size: 16px;
     outline: none;
-    background-color: white;
+    background-color: #f3f5f8;
     color: #333;
     transition: all 0.3s ease;
+    height: 2.5em;
+    
 }
+
 input:focus {
     border-color: hotpink;
     box-shadow: 0 0 8px rgba(255, 105, 180, 0.5);
+    outline:2px solid #6D7BFF;
+
 }
+
+
+
 input::placeholder {
     color: #999;
 }
+
 .input-container {
     display: flex;
-   
-    gap: 10px;
-    margin: 20px 0;
+
+    gap: 12px;
+
 }
+
 button:hover {
     background-color: hotpink;
     transform: scale(1.05);
 }
-li {
-    background: rgba(255,255,255,.2);
-    margin: 10px 0;
-    padding: 12px;
-    border-radius: 8px;
+
+li{
+
+background:white;
+
+border-radius:14px; 
+
+padding: 18px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.05);
+
+}
+
+.blur {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: #7AA5FF;
+    filter: blur(120px);
+    opacity: .35;
+}
+.card{
+    background: white;
+    padding: 48px;
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(17,24,39,.08);
+    width: 100%;
+    display: flex;  
+    flex-direction: column;
+}
+.input-container {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+.task-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+.completed{
+
+text-decoration:line-through;
+
+color:#999;
+
 }

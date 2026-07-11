@@ -1,21 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">    
     <title>To do List</title>
 </head>
+
 <body>
-    <h1 id="todo-title">My To-Do List</h1>
-    <ul id="todo-list"></ul>
+    <div class="container">
+        <div class="card">
+    <h1 id="todo-title">Today`s Focus</h1>
+    <h2>Stay productive!</h2>
+    
     
     <div class="input-container">
-        <input type="text" id="task-input" placeholder="Enter a new task...">
-    </div>
+        <input type="text" id="task-input" placeholder="Stay focused today...">
+    
+ 
  <button id="add-task-button">Add Task</button>
+    </div>
+ <ul id="todo-list"></ul>
+    </div>
+</div>
 <script src="script.js"></script>
     
 </body>
