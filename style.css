@@ -1,3 +1,6 @@
+/* Titles  */
+
+
 h1 {
     font-size: 48px;
     text-align: center;
@@ -16,23 +19,7 @@ h2 {
 
 }
 
-button {
-    transition: all 0.3s ease;
-    background:#6475FF;
-    color: white;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    margin: 0;
-    cursor: pointer;
-    border-radius: 16px;
-    border: 1px solid lightblue;
-    height: 56px;
-    font-weight:500;
-}
-
+/* ===== BODY ===== */
 body {
     background: #F7F8FC;
 
@@ -49,20 +36,29 @@ body {
     font-family: 'Inter', sans-serif;
 }
 
-.container {
-    
-width: 100%;
-    max-width: 450px;
-}
-
+/* ===== LIST ===== */
 ul {
     list-style-type: none;
     padding: 0;
     margin: 0;
     color: lightpink;
-    
+
+
 }
 
+li {
+
+    background: white;
+
+    border-radius: 14px;
+
+    padding: 18px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .05);
+
+}
+
+/* ===== INPUT ===== */
 input {
     flex: 1;
     padding: 10px;
@@ -75,17 +71,32 @@ input {
     color: #333;
     transition: all 0.3s ease;
     height: 2.5em;
-    
+
 }
 
 input:focus {
     border-color: hotpink;
     box-shadow: 0 0 8px rgba(255, 105, 180, 0.5);
-    outline:2px solid #6D7BFF;
+    outline: 2px solid #6D7BFF;
 
 }
 
-
+button {
+    transition: all 0.3s ease;
+    background: #6475FF;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 0;
+    cursor: pointer;
+    border-radius: 16px;
+    border: 1px solid lightblue;
+    height: 56px;
+    font-weight: 500;
+}
 
 input::placeholder {
     color: #999;
@@ -93,7 +104,6 @@ input::placeholder {
 
 .input-container {
     display: flex;
-
     gap: 12px;
 
 }
@@ -101,18 +111,6 @@ input::placeholder {
 button:hover {
     background-color: hotpink;
     transform: scale(1.05);
-}
-
-li{
-
-background:white;
-
-border-radius:14px; 
-
-padding: 18px;
-
-box-shadow:0 8px 20px rgba(0,0,0,.05);
-
 }
 
 .blur {
@@ -123,30 +121,58 @@ box-shadow:0 8px 20px rgba(0,0,0,.05);
     filter: blur(120px);
     opacity: .35;
 }
-.card{
+
+.card {
     background: white;
     padding: 48px;
     border-radius: 24px;
-    box-shadow: 0 15px 40px rgba(17,24,39,.08);
+    box-shadow: 0 15px 40px rgba(17, 24, 39, .08);
     width: 100%;
-    display: flex;  
+    display: flex;
     flex-direction: column;
 }
-.input-container {
+
+.task-item {
     display: flex;
-    gap: 12px;
+    justify-content: space-between;
     align-items: center;
+    margin-bottom: 12px;
 }
-.task-item{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:12px;
+
+.completed {
+
+    text-decoration: line-through;
+
+    color: #999;
+
 }
-.completed{
 
-text-decoration:line-through;
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 10 px;
 
-color:#999;
+}
 
+.delete-btn {
+    background: none;
+    border: none;
+    color: #ff4d4f;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+    padding: 0;
+    height: auto;
+}
+
+.delete-btn:hover {
+    color: #ef4444;
+    transform: scale(1.15);
+}
+
+
+.container {
+
+    width: 100%;
+    max-width: 450px;
 }

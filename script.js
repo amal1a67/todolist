@@ -1,70 +1,77 @@
+
 const button = document.getElementById('add-task-button');
 const taskList = document.getElementById('todo-list');
 const taskInput = document.getElementById('task-input');
 
 function addTask() {
     const taskText = taskInput.value.trim();
-    
-    // Проверка на пустую строку
-    if (taskText !== '') {
-        // 1. Создаем элемент списка (строку)
-        const newTask = document.createElement('li');
-        newTask.style.display = 'flex';
-        newTask.style.justifyContent = 'space-between';
-        newTask.style.alignItems = 'center';
-        newTask.style.marginBottom = '8px';
 
-        // 2. Создаем левую часть (чекбокс + текст)
+    // Не добавляем пустые задачи
+    if (taskText === '') return;
+
+    // Создаем строку задачи
+    const newTask = document.createElement('li');
+    newTask.classList.add('task-item');
+
+    // Левая часть (чекбокс + текст)
+    function createTaskContent(checkbox, textSpan) {
         const taskContent = document.createElement('div');
-        taskContent.style.display = 'flex';
-        taskContent.style.alignItems = 'center';
-        taskContent.style.gap = '10px';
-
-        const checkbox = document.createElement('input');
-        checkbox.type = 'checkbox';
-
-        const textSpan = document.createElement('span');
-        textSpan.textContent = taskText;
-
-        // Эффект зачеркивания при клике на чекбокс
-        checkbox.addEventListener('change', () => {
-            if (checkbox.checked) {
-                textSpan.style.textDecoration = 'line-through';
-                textSpan.style.color = '#888';
-            } else {
-                textSpan.style.textDecoration = 'none';
-                textSpan.style.color = '#000';
-            }
-        });
-
+        taskContent.classList.add('task-content');
         taskContent.appendChild(checkbox);
         taskContent.appendChild(textSpan);
+        return taskContent;
+    }
 
-        // 3. Создаем правую часть (кнопка удаления)
+        function createCheckbox() {
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.classList.add('task-checkbox');
+            return checkbox;
+        }
+
+
+        function createTextSpan(taskText) {
+            const textSpan = document.createElement('span');
+            textSpan.textContent = taskText;
+            return textSpan;
+        }
+
+        // Зачеркивание выполненной задачи
+        const checkbox = createCheckbox();
+        const textSpan = createTextSpan(taskText);
+        textSpan.classList.toggle('completed');
+    }
+
+    taskContent.appendChild(checkbox);
+    taskContent.appendChild(textSpan);
+
+    // Кнопка удаления
+    function createDeleteButton(taskElement) {
         const deleteButton = document.createElement('button');
         deleteButton.textContent = '🗑';
-        deleteButton.style.background = 'none';
-        deleteButton.style.border = 'none';
-        deleteButton.style.cursor = 'pointer';
-        deleteButton.style.fontSize = '16px';
+        deleteButton.classList.add('delete-btn');
 
-        // Удаление элемента при клике на корзину
         deleteButton.addEventListener('click', () => {
-            newTask.remove();
+            taskElement.remove();
         });
 
-        // 4. Собираем всё вместе и добавляем на страницу
-        newTask.appendChild(taskContent);
-        newTask.appendChild(deleteButton);
-        taskList.appendChild(newTask);
-        
-        // Очищаем поле ввода
-        taskInput.value = '';
+        return deleteButton;
     }
-}
 
-// Слушатели событий остаются прежними
+    // Собираем задачу
+    newTask.appendChild(taskContent);
+    newTask.appendChild(deleteButton);
+
+    taskList.appendChild(newTask);
+
+    // Очищаем input
+    taskInput.value = '';
+
+
+// Добавление по кнопке
 button.addEventListener('click', addTask);
+
+// Добавление по Enter
 taskInput.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') {
         event.preventDefault();
